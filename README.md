@@ -2,6 +2,8 @@
 
 Full-Stack Developer based in **Hong Kong (UTC+8)**, focused on building reliable web applications, practical AI/LLM features, and end-to-end automation systems. Open to **fully remote** opportunities.
 
+**Portfolio:** [andynewjeans.github.io](https://andynewjeans.github.io)
+
 #### Tech Stack
 - **Frontend:** TypeScript, JavaScript, React, Next.js (App Router), Tailwind CSS, Browser Extensions (Chrome / WebExtensions API)
 - **Backend:** Node.js (Express), Python (FastAPI), REST APIs, Background Jobs & Automation
