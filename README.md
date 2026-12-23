@@ -1,24 +1,56 @@
-### Hi, I'm Andy
+<p align="center">
+  <a href="https://andynewjeans.github.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+      <img src="./assets/hero-light.svg" width="100%" alt="Andy, Full-Stack Developer in Hong Kong (UTC+8), open to remote work. TypeScript, React, Node.js, Python, SQL and AI / LLM.">
+    </picture>
+  </a>
+</p>
 
-Full-Stack Developer based in **Hong Kong (UTC+8)**, focused on building reliable web applications, practical AI/LLM features, and end-to-end automation systems. Open to **fully remote** opportunities.
+<p align="center">
+  <a href="https://andynewjeans.github.io"><strong>Portfolio ↗</strong></a>
+  &emsp;
+  <a href="mailto:andy.chianghotin@gmail.com">andy.chianghotin@gmail.com</a>
+  &emsp;
+  Hong Kong · UTC+8 · Remote
+</p>
 
-**Portfolio:** [andynewjeans.github.io](https://andynewjeans.github.io) · **Email:** [andy.chianghotin@gmail.com](mailto:andy.chianghotin@gmail.com)
+## Portfolio Showcase
 
-#### Tech Stack
-- **Frontend:** TypeScript, JavaScript, React, Next.js (App Router), Tailwind CSS, Browser Extensions (Chrome / WebExtensions API)
-- **Backend:** Node.js (Express), Python (FastAPI), REST APIs, Background Jobs & Automation
-- **Data & Storage:** SQL (PostgreSQL, SQLite, DuckDB), Prisma, MongoDB, S3 / R2 Object Storage
-- **AI & Integrations:** OpenAI & Claude APIs (Claude Agent SDK, MCP), Prompt Engineering, RAG, AI Chatbots & Agents, Stripe (Checkout, Subscriptions & Webhooks)
-- **Testing & Delivery:** Vitest, Playwright, pytest, Docker, GitHub Actions CI, Strict TypeScript & Linting
+Open the interactive studio, switch between Day and Night, and explore my work in English or Chinese.
 
-#### Selected Work
-*Most production repositories are private; happy to walk through architecture, code, and demos in interviews.*
+<a href="https://andynewjeans.github.io">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio-preview-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio-preview-light.png">
+    <img src="./assets/portfolio-preview-light.png" width="100%" alt="Open Andy’s portfolio. A clock, keycaps and glass objects in a garden lead to projects, skills and a short bio.">
+  </picture>
+</a>
 
-- **AI Agent & RAG Chat Applications** — TypeScript, React, and Next.js web apps integrating OpenAI & Claude APIs (tool use, MCP, and RAG) with streaming chat interfaces and multi-provider backends.
-- **Multimodal Order & Messaging Automation Platform** — Full-stack TypeScript, Next.js, Node.js, and PostgreSQL (Prisma) web application processing text, voice-to-text, and image/PDF inputs into structured review workflows.
-- **Full-Stack Analytics & Workflow Systems** — React/Next.js frontends paired with Python (FastAPI) APIs, SQL databases, scheduled data pipelines, and automated Playwright/Vitest/pytest test coverage.
-- **Browser Extensions & Stripe Integrations** — Chrome extensions and web app billing flows implementing Stripe Checkout, subscriptions, and webhook handling backed by SQL databases.
+## Selected Work
 
-#### Working Style & Languages
-- Experienced working independently and asynchronously with clear documentation, typed contracts, and automated tests
-- **Languages:** English, Mandarin, Cantonese
+I build reliable web applications, practical AI tools and end-to-end automation systems.
+
+- **AI agents and RAG chat** — Built streaming chat interfaces in TypeScript, React and Next.js. The backend supports both OpenAI and Claude, with tool use, MCP and retrieval-augmented generation.
+- **Order and messaging automation** — Turned text, transcribed voice notes, images and PDFs into structured orders for review using TypeScript, Next.js, Node.js and PostgreSQL with Prisma.
+- **Analytics and workflows** — Paired React and Next.js dashboards with FastAPI services in Python, SQL databases and scheduled data pipelines. Wrote automated tests with Playwright, Vitest and pytest.
+- **Browser extensions and billing** — Built Chrome extensions and SQL-backed billing flows for web apps with Stripe Checkout, subscriptions and webhooks.
+
+*Most of my production repositories are private. I’m happy to walk through the architecture, code and demos in an interview.*
+
+## Tech Stack
+
+| Area | Technologies |
+| --- | --- |
+| **Frontend** | TypeScript, JavaScript, React, Next.js (App Router), Tailwind CSS, browser extensions (Chrome and WebExtensions APIs) |
+| **Backend** | Node.js (Express), Python (FastAPI), REST APIs, background jobs and automation |
+| **Data & Storage** | SQL (PostgreSQL, SQLite, DuckDB), Prisma, MongoDB, S3 and R2 object storage |
+| **AI & Integrations** | OpenAI and Claude APIs, Claude Agent SDK, MCP, prompt engineering, RAG, chatbots and AI agents, Stripe (Checkout, subscriptions and webhooks) |
+| **Testing & Delivery** | Vitest, Playwright, pytest, Docker, GitHub Actions CI, strict TypeScript and linting |
+
+## Working Style & Languages
+
+I work independently and asynchronously, using clear documentation, typed contracts and automated tests. I’m open to fully remote roles.
+
+I speak **English, Mandarin and Cantonese**.
