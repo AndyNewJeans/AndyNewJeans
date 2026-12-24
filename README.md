@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-      <img src="./assets/hero-light.svg" width="100%" alt="Andy, Full-Stack Developer in Hong Kong (UTC+8), open to remote work. TypeScript, React, Node.js, Python, SQL and AI / LLM.">
+      <img src="./assets/hero-light.svg" width="100%" alt="Andy, Full-Stack Developer in Hong Kong (UTC+8), open to remote work.">
     </picture>
   </a>
 </p>
@@ -24,7 +24,7 @@ Open the interactive studio, switch between Day and Night, and explore my work i
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio-preview-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio-preview-light.png">
-    <img src="./assets/portfolio-preview-light.png" width="100%" alt="Open Andy’s portfolio. A clock, keycaps and glass objects in a garden lead to projects, skills and a short bio.">
+    <img src="./assets/portfolio-preview-light.png" width="100%" alt="Open Andy’s portfolio. A sculpted gecko, bee, dragonfly, ladybird and frog rest on rain-speckled glass overlooking a leafy garden.">
   </picture>
 </a>
 
