@@ -4,10 +4,22 @@
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif }
     @keyframes breathe { 0%, 100% { opacity: .12 } 50% { opacity: .34 } }
-    @keyframes glisten { 0%, 100% { opacity: .72 } 50% { opacity: 1 } }
+    @keyframes glisten { 0%, 100% { opacity: .76 } 50% { opacity: 1 } }
+    @keyframes swayA { 0%, 100% { transform: rotate(-2.4deg) } 50% { transform: rotate(-0.8deg) } }
+    @keyframes swayB { 0%, 100% { transform: rotate(2.1deg) } 50% { transform: rotate(0.5deg) } }
+    @keyframes swayC { 0%, 100% { transform: rotate(-1.9deg) } 50% { transform: rotate(-0.4deg) } }
+    @keyframes swayD { 0%, 100% { transform: rotate(2.4deg) } 50% { transform: rotate(0.9deg) } }
+    .pend-a { transform: rotate(-1.8deg) }
+    .pend-b { transform: rotate(1.4deg) }
+    .pend-c { transform: rotate(-1.2deg) }
+    .pend-d { transform: rotate(1.7deg) }
     @media (prefers-reduced-motion: no-preference) {
       .halo { animation: breathe 4s ease-in-out infinite }
       .dew { animation: glisten 7s ease-in-out infinite }
+      .pend-a { animation: swayA 6.4s ease-in-out infinite }
+      .pend-b { animation: swayB 7.2s ease-in-out infinite }
+      .pend-c { animation: swayC 6.8s ease-in-out infinite }
+      .pend-d { animation: swayD 7.6s ease-in-out infinite }
     }
   </style>
   <defs>
@@ -44,7 +56,7 @@
       <path d="M0 .5h10 M.5 0v10" stroke="#04151e" stroke-opacity=".25" stroke-width=".95"/>
     </pattern>
     <pattern id="mist" width="113" height="127" patternUnits="userSpaceOnUse">
-      <path d="M12 21h.1 M36 88h.1 M55 23h.2 M102 63h.1 M86 94h.1 M83 87h.1 M11 116h.25 M39 44h.1 M17 71h.2 M76 5h.1 M62 106h.1" stroke="#8abce2" stroke-opacity=".45" stroke-linecap="round" stroke-width="1.7"/>
+      <path d="M12 21h.1 M36 88h.1 M55 23h.2 M102 63h.1 M86 94h.1 M83 87h.1 M11 116h.25 M39 44h.1 M17 71h.2 M76 5h.1 M62 106h.1" stroke="#8abce2" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.7"/>
       <circle cx="42" cy="98" r="1.9" fill="url(#bead)"/>
       <circle cx="75" cy="49" r="2.5" fill="url(#bead)"/>
       <circle cx="4" cy="32" r="1.5" fill="url(#bead)"/>
@@ -62,9 +74,11 @@
       <feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="2" seed="4"/>
       <feColorMatrix type="saturate" values="0"/>
     </filter>
-    <filter id="shade" x="-45%" y="-45%" width="190%" height="210%" color-interpolation-filters="sRGB">
-      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#041714" flood-opacity=".6"/>
+    <filter id="shade" x="-35%" y="-35%" width="175%" height="185%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="1.5" dy="7" stdDeviation="5.5" flood-color="#030b12" flood-opacity=".68"/>
     </filter>
+
+    <!-- Foliage & raindrops -->
     <path id="blade" d="M0 0C-8-41-53-92-8-167C-9-126 46-89 0 0Z"/>
     <g id="frond">
       <use xlink:href="#blade" transform="rotate(-79) scale(0.72)" opacity="0.69"/>
@@ -79,69 +93,121 @@
       <path d="M-7-2Q-6-6-3-7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
       <path d="M-6 8Q3 13 8 4" fill="none" stroke="#8abce2" stroke-width="1.1" opacity=".85"/>
     </g>
-    <linearGradient id="jade" x1="0" y1="0" x2=".04" y2="1">
-      <stop offset="0%" stop-color="#b4ffd2"/>
-      <stop offset="21%" stop-color="#8aea9a"/>
-      <stop offset="45%" stop-color="#67bc73"/>
-      <stop offset="69%" stop-color="#4b9057"/>
-      <stop offset="91%" stop-color="#37683e"/>
-      <stop offset="100%" stop-color="#97d999"/>
+
+    <!-- Suction cup + champagne brass jump ring hardware (from portfolio cup.svg & ring.svg) -->
+    <radialGradient id="silicone">
+      <stop stop-color="#070f0a" stop-opacity=".42"/>
+      <stop offset=".24" stop-color="#f9fffe" stop-opacity=".35"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".49" stop-color="#163338" stop-opacity=".16"/>
+      <stop offset=".74" stop-color="#f5fff7" stop-opacity=".1"/>
+      <stop offset=".84" stop-color="#fff" stop-opacity=".24"/>
+      <stop offset=".92" stop-color="#f1ffff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0b271d" stop-opacity=".52"/>
+    </radialGradient>
+    <linearGradient id="cupSky" x1=".18" y1=".04" x2=".77" y2="1">
+      <stop stop-color="#fffee7" stop-opacity=".72"/>
+      <stop offset=".38" stop-color="#f2ffff" stop-opacity=".18"/>
+      <stop offset=".66" stop-color="#132721" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#fffeca" stop-opacity=".78"/>
     </linearGradient>
-    <radialGradient id="pad" cx=".36" cy=".24" r=".79">
+    <linearGradient id="cupRim" x1=".26" y1="0" x2=".68" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".2" stop-color="#d6f6ff" stop-opacity=".52"/>
+      <stop offset=".5" stop-color="#131f1d" stop-opacity=".18"/>
+      <stop offset=".8" stop-color="#e1fbf6" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#fbfff1"/>
+    </linearGradient>
+    <linearGradient id="brass" x1=".1" y1="0" x2=".92" y2=".97">
+      <stop stop-color="#8d5822"/>
+      <stop offset=".16" stop-color="#ffe7ac"/>
+      <stop offset=".28" stop-color="#fffef2"/>
+      <stop offset=".45" stop-color="#77491e"/>
+      <stop offset=".65" stop-color="#fed583"/>
+      <stop offset=".78" stop-color="#c0863e"/>
+      <stop offset="1" stop-color="#ffdf9b"/>
+    </linearGradient>
+    <radialGradient id="rivet" cx=".31" cy=".2" r=".78">
+      <stop stop-color="#fff"/>
+      <stop offset=".25" stop-color="#ffe7a7"/>
+      <stop offset=".58" stop-color="#da9c42"/>
+      <stop offset=".85" stop-color="#583515"/>
+      <stop offset="1" stop-color="#fff4c4"/>
+    </radialGradient>
+    <linearGradient id="acrylicRim" x1=".12" y1="0" x2=".88" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset=".35" stop-color="#d8f3ff" stop-opacity=".46"/>
+      <stop offset=".72" stop-color="#0b1f1c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="acrylicGloss" x1=".08" y1="0" x2=".48" y2=".95">
+      <stop stop-color="#ffffff" stop-opacity=".44"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <g id="suctionCup">
+      <circle cx="0" cy="1.2" r="20.5" fill="none" stroke="#0d1d17" stroke-width="2.2" opacity=".52"/>
+      <circle cx="0" cy="0" r="20.8" fill="url(#silicone)" stroke="url(#cupRim)" stroke-width="1.3"/>
+      <circle cx="0" cy="0" r="17.2" fill="url(#cupSky)" fill-opacity=".62" stroke="url(#cupSky)" stroke-width="1"/>
+      <path d="M-15-2A16 16 0 0 1-3-16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".92"/>
+      <path d="M16 4A17 17 0 0 1 6 16" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>
+      <circle cx="0" cy="0" r="6.8" fill="#13221d" fill-opacity=".72" stroke="#f4ffff" stroke-opacity=".55" stroke-width="1"/>
+      <circle cx="0" cy="0" r="4.6" fill="url(#rivet)" stroke="#493218" stroke-width=".9"/>
+      <circle cx="-1.4" cy="-1.6" r="1.2" fill="#fff"/>
+    </g>
+
+    <g id="jumpRing">
+      <!-- Clear eyelet lug + champagne brass oval jump ring -->
+      <path d="M-11 45Q-7 43-6 36A10 10 0 0 1 6 36Q7 43 11 45" fill="#d8f3ff" fill-opacity=".46" stroke="#fff" stroke-opacity=".78" stroke-width="1.4"/>
+      <circle cx="0" cy="36" r="5.4" fill="#12241e" fill-opacity=".75" stroke="#2e1d0a" stroke-width="3.6"/>
+      <circle cx="0" cy="36" r="5.4" fill="none" stroke="url(#brass)" stroke-width="2.4"/>
+      <path d="M0 3C-5.4 3-7 7.5-6.6 15L-6 29Q-5.6 37 0.4 37Q6.6 37 6.6 28.5L6.4 15Q6.4 3 0 3Z" fill="none" stroke="#3c2310" stroke-width="4.8" stroke-linecap="round"/>
+      <path d="M0 3C-5.4 3-7 7.5-6.6 15L-6 29Q-5.6 37 0.4 37Q6.6 37 6.6 28.5L6.4 15Q6.4 3 0 3Z" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-5.1 25L-5.5 12Q-5.2 6.5-1.2 5.2" fill="none" stroke="#fff4cc" stroke-width="1" stroke-linecap="round"/>
+      <path d="M1.4 36.2Q6.4 35.6 6.4 28.5L6.4 14" fill="none" stroke="#fff7d6" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+
+    <!-- Charm-specific gradients (from AndyNewJeans.github.io/scripts/charms/) -->
+    <linearGradient id="ivoryA" x1="0.18" y1="0" x2="0.64" y2="1">
+      <stop stop-color="#fffef3"/>
+      <stop offset=".55" stop-color="#fff4cf"/>
+      <stop offset="1" stop-color="#f6d695"/>
+    </linearGradient>
+    <linearGradient id="honeyDot" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ffde4c"/>
+      <stop offset=".45" stop-color="#ffae07"/>
+      <stop offset="1" stop-color="#e57806"/>
+    </linearGradient>
+    <linearGradient id="agentSun" x1="0.12" y1="0" x2="0.6" y2="1">
+      <stop stop-color="#ffe789"/>
+      <stop offset=".45" stop-color="#ffc23d"/>
+      <stop offset="1" stop-color="#f29b07"/>
+    </linearGradient>
+    <linearGradient id="agentInk" x1=".2" y1="0" x2=".7" y2=".8">
+      <stop stop-color="#214b48"/>
+      <stop offset="1" stop-color="#092826"/>
+    </linearGradient>
+    <linearGradient id="opsJade" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#52ead0"/>
+      <stop offset=".53" stop-color="#10b59e"/>
+      <stop offset="1" stop-color="#007972"/>
+    </linearGradient>
+    <linearGradient id="opsPaper" x2="0" y2="1">
       <stop stop-color="#ffffff"/>
-      <stop offset=".23" stop-color="#caffe2"/>
-      <stop offset=".56" stop-color="#7acc84"/>
-      <stop offset=".9" stop-color="#346438"/>
-      <stop offset="1" stop-color="#caffe2"/>
-    </radialGradient>
-    <radialGradient id="iris" cx=".29" cy=".16" r=".86">
-      <stop stop-color="#6b533c"/>
-      <stop offset=".35" stop-color="#100c0b"/>
-      <stop offset=".78" stop-color="#1d1010"/>
-      <stop offset="1" stop-color="#e2c27a"/>
-    </radialGradient>
-    <radialGradient id="back" cx=".47" cy=".28" r=".73">
-      <stop stop-color="#83e797"/>
-      <stop offset=".65" stop-color="#5fb46a"/>
-      <stop offset=".94" stop-color="#346438"/>
-      <stop offset="1" stop-color="#caffe2"/>
-    </radialGradient>
-    <g id="eye">
-      <circle r="15" cy="2" fill="#346438" opacity=".62"/>
-      <circle r="14" fill="url(#iris)"/>
-      <circle cx="-4.4" cy="-5" r="4" fill="#fff"/>
-      <circle cx="5" cy="3.5" r="1.5" fill="#fff" opacity=".52"/>
-    </g>
-    <g id="foot">
-      <path d="M0 0L-31 -5M0 0L-21 -24M0 0L0 -32M0 0L21 -24M0 0L31 -5" stroke="#4a8c52" stroke-linecap="round" stroke-width="9"/>
-      <path d="M-1-2L-31 -5M-1-2L-21 -24M-1-2L0 -32M-1-2L21 -24M-1-2L31 -5" stroke="#caffe2" stroke-opacity=".75" stroke-linecap="round" stroke-width="4"/>
-      <circle r="13" fill="url(#pad)"/>
-      <circle cx="-31" cy="-5" r="8.6" fill="url(#pad)"/>
-      <circle cx="-21" cy="-24" r="8.6" fill="url(#pad)"/>
-      <circle cx="0" cy="-32" r="8.6" fill="url(#pad)"/>
-      <circle cx="21" cy="-24" r="8.6" fill="url(#pad)"/>
-      <circle cx="31" cy="-5" r="8.6" fill="url(#pad)"/>
-    </g>
-    <path id="limb" d="M154 266Q99 296 103 256T73 204 M185 269Q271 310 247 330T226 375 M242 190Q188 151 207 135T226 84 M295 191Q317 278 340 266T387 247" fill="none" stroke-linecap="round"/>
-    <radialGradient id="lacquer" cx=".55" cy=".24" r=".8">
-      <stop stop-color="#f77563"/>
-      <stop offset=".37" stop-color="#b12b26"/>
-      <stop offset=".8" stop-color="#671713"/>
-      <stop offset=".96" stop-color="#cf3928"/>
-      <stop offset="1" stop-color="#ffae75"/>
-    </radialGradient>
-    <linearGradient id="carbon" x1=".18" y1="0" x2=".6" y2=".86">
-      <stop stop-color="#597288"/>
-      <stop offset=".64" stop-color="#211717"/>
-      <stop offset="1" stop-color="#090908"/>
+      <stop offset="1" stop-color="#fff2d5"/>
     </linearGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2=".4" y2="1">
-      <stop stop-color="#fff" stop-opacity=".68"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    <linearGradient id="plotBg" x1=".15" y1="0" x2=".85" y2="1">
+      <stop stop-color="#162a40"/>
+      <stop offset=".55" stop-color="#0d1b2a"/>
+      <stop offset="1" stop-color="#08121d"/>
     </linearGradient>
   </defs>
 
+  <!-- Outer studio ceramic plate -->
   <rect x="1" y="1" width="1278" height="338" rx="41" fill="url(#clay)" stroke="#ffffff" stroke-width="2" stroke-opacity=".12"/>
+
+  <!-- Left typographic column (strictly 3 lines, zero tech-stack text) -->
   <g fill="#ffffff">
     <text x="56" y="148" font-size="134" font-weight="750" letter-spacing="-3.2">Andy<tspan fill="#f08269">.</tspan></text>
     <text x="60" y="223" font-size="45" font-weight="600" letter-spacing="-.55">Full-Stack Developer</text>
@@ -150,7 +216,7 @@
     <text x="96" y="285" font-size="25" font-weight="500" fill-opacity=".77">Hong Kong · UTC+8 · Open to Remote</text>
   </g>
 
-  <!-- Recessed garden window -->
+  <!-- Recessed rain-speckled wired garden window with 4 acrylic window charms -->
   <g transform="translate(610 20)">
     <rect x="-3" y="-3" width="656" height="307" rx="30" fill="url(#lip)"/>
     <g clip-path="url(#pane)">
@@ -189,89 +255,96 @@
       </g>
       <rect width="650" height="300" fill="url(#haze)"/>
       <rect width="650" height="300" fill="url(#mesh)" opacity=".65"/>
-      <rect width="650" height="300" filter="url(#frost)" opacity=".17"/>
+      <rect width="650" height="300" filter="url(#frost)" opacity=".16"/>
       <rect width="650" height="300" fill="url(#mist)"/>
       <g class="dew">
-        <use xlink:href="#rain" transform="translate(37 46) scale(0.52)"/>
-        <use xlink:href="#rain" transform="translate(102 77) scale(0.87)"/>
-        <use xlink:href="#rain" transform="translate(111 94) scale(0.24)"/>
-        <use xlink:href="#rain" transform="translate(78 178) scale(0.31)"/>
-        <use xlink:href="#rain" transform="translate(132 149) scale(0.42)"/>
-        <use xlink:href="#rain" transform="translate(163 45) scale(0.36)"/>
-        <use xlink:href="#rain" transform="translate(158 55) scale(0.27)"/>
-        <use xlink:href="#rain" transform="translate(70 259) scale(0.62)"/>
-        <use xlink:href="#rain" transform="translate(118 230) scale(0.23)"/>
-        <use xlink:href="#rain" transform="translate(316 48) scale(0.27)"/>
-        <use xlink:href="#rain" transform="translate(396 39) scale(0.33)"/>
-        <use xlink:href="#rain" transform="translate(439 102) scale(0.54)"/>
-        <use xlink:href="#rain" transform="translate(441 86) scale(0.25)"/>
-        <use xlink:href="#rain" transform="translate(421 177) scale(0.28)"/>
-        <use xlink:href="#rain" transform="translate(310 251) scale(0.7)"/>
-        <use xlink:href="#rain" transform="translate(288 266) scale(0.37)"/>
-        <use xlink:href="#rain" transform="translate(423 229) scale(0.48)"/>
-        <use xlink:href="#rain" transform="translate(388 278) scale(0.4)"/>
-        <use xlink:href="#rain" transform="translate(504 46) scale(0.8)"/>
-        <use xlink:href="#rain" transform="translate(484 74) scale(0.37)"/>
-        <use xlink:href="#rain" transform="translate(584 108) scale(0.32)"/>
-        <use xlink:href="#rain" transform="translate(621 73) scale(0.46)"/>
-        <use xlink:href="#rain" transform="translate(594 249) scale(0.75)"/>
-        <use xlink:href="#rain" transform="translate(564 231) scale(0.36)"/>
-        <use xlink:href="#rain" transform="translate(614 173) scale(0.29)"/>
-        <use xlink:href="#rain" transform="translate(487 268) scale(0.43)"/>
+        <use xlink:href="#rain" transform="translate(34 42) scale(0.52)"/>
+        <use xlink:href="#rain" transform="translate(174 44) scale(0.68)"/>
+        <use xlink:href="#rain" transform="translate(46 254) scale(0.62)"/>
+        <use xlink:href="#rain" transform="translate(172 252) scale(0.44)"/>
+        <use xlink:href="#rain" transform="translate(324 52) scale(0.54)"/>
+        <use xlink:href="#rain" transform="translate(332 264) scale(0.66)"/>
+        <use xlink:href="#rain" transform="translate(476 46) scale(0.58)"/>
+        <use xlink:href="#rain" transform="translate(472 258) scale(0.48)"/>
+        <use xlink:href="#rain" transform="translate(612 72) scale(0.56)"/>
+        <use xlink:href="#rain" transform="translate(616 242) scale(0.7)"/>
+        <use xlink:href="#rain" transform="translate(30 156) scale(0.38)"/>
+        <use xlink:href="#rain" transform="translate(620 152) scale(0.34)"/>
       </g>
       <rect width="650" height="300" rx="27" fill="none" stroke="#031518" stroke-width="14" opacity=".53" filter="url(#focus)"/>
       <path d="M0 262Q1 299 30 299H617Q648 299 649 266" stroke="#8abce2" stroke-width="2" fill="none" opacity=".5"/>
-      <!-- Gecko -->
-      <g filter="url(#shade)">
-        <g transform="translate(135 11) scale(.61)">
-          <use xlink:href="#limb" stroke="#346438" stroke-width="34"/>
-          <use xlink:href="#limb" stroke="#4a8c52" stroke-width="29"/>
-          <use xlink:href="#limb" transform="translate(-3 -5)" stroke="#7acc84" stroke-width="17"/>
-          <use xlink:href="#limb" transform="translate(-5 -9)" stroke="#caffe2" stroke-width="5" opacity=".78"/>
-          <use xlink:href="#foot" transform="translate(73 204) rotate(-49)"/>
-          <use xlink:href="#foot" transform="translate(226 375) rotate(172)"/>
-          <use xlink:href="#foot" transform="translate(226 84) rotate(5)"/>
-          <use xlink:href="#foot" transform="translate(387 247) rotate(79)"/>
 
-          <path d="M177 293C136 351 88 321 69 366C60 391 87 401 104 393C119 385 111 367 99 374Q91 380 101 388C88 393 81 377 90 366C112 341 150 378 125 407C98 437 30 421 35 366C38 331 61 309 104 298Q124 292 138 269Z" fill="url(#back)" stroke="#caffe2" stroke-width="1.9"/>
-          <path d="M134 299C100 316 68 307 49 348Q75 316 130 311Z" fill="#fff" opacity=".88"/>
-          <path d="M55 391Q62 412 94 408M92 367Q104 356 120 371" fill="none" stroke="#caffe2" stroke-width="3" opacity=".85"/>
-          <g transform="translate(218 235) rotate(-35)">
-            <path d="M-117-2C-115-45-24-56 56-42C103-34 119-62 161-62C200-62 226-43 226-8C226 37 208 60 165 60C127 60 105 37 68 40C-12 57-119 42-117-2Z" fill="url(#jade)" stroke="#caffe2" stroke-width="2.5"/>
-            <path d="M-108-7C-90-40-18-47 72-34C32-28-61-18-108-7Z" fill="url(#shine)"/>
-            <path d="M-96 20C-66 47 4 42 75 31C119 22 143 76 200 41C151 69 118 27 79 28C16 34-58 46-96 20Z" fill="#caffe2" opacity=".74"/>
-            <path d="M-48-31Q-3-39 40-32L39-23Q-8-29-48-20Z" fill="#fff" opacity=".94"/>
-            <path d="M-28-34v12M10-35v10" stroke="#7acc84" stroke-width="2"/>
-            <ellipse cx="68" cy="-29" rx="15" ry="3" fill="#fff" opacity=".84"/>
-            <path d="M100-28Q166-87 209-31Q169-42 100-28Z" fill="url(#shine)" opacity=".84"/>
-            <path d="M-39 28Q-10 32 15 26" stroke="#caffe2" opacity=".47" fill="none" stroke-width="5" stroke-linecap="round"/>
-            <path d="M167 -33q11 11 22 0" stroke="#102412" stroke-width="4.8" stroke-linecap="round" fill="none"/>
-            <path d="M167 27q11 11 22 0" stroke="#102412" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+      <!-- Charm 1 (High Left): Andy's "A•" acrylic monogram charm -->
+      <g transform="translate(102 48)" filter="url(#shade)">
+        <use xlink:href="#suctionCup"/>
+        <g class="pend-a">
+          <g transform="translate(-49 45) scale(1.02)">
+            <!-- Clear beveled acrylic die-cut halo -->
+            <path fill="#d8f3ff" fill-opacity=".24" stroke="url(#acrylicRim)" stroke-width="4.5" stroke-linejoin="round" d="M2 79 31 10Q35.5 0 45 0.5Q54.5 0.5 59 10L87 79Q93 93 79 96Q68 99 63 87L57 73H32L26 87Q21 99 9 96Q-4 93 2 79Z"/>
+            <circle cx="79" cy="17" r="16.5" fill="#d8f3ff" fill-opacity=".24" stroke="url(#acrylicRim)" stroke-width="3.6"/>
+            <path fill="url(#ivoryA)" fill-rule="evenodd" stroke="#9e8762" stroke-opacity=".45" stroke-width="1.2" d="M5 77 33 12Q36.6 3 45 3.5Q53 3.5 57 12L84 77Q89 89 78 92Q69 95 65 85L59 70H30L24 85Q20 95 10 92Q0 89 5 77ZM34 54H55L44.5 27Z"/>
+            <circle cx="79" cy="17" r="12.5" fill="url(#honeyDot)" stroke="#fff3c4" stroke-opacity=".55" stroke-width="1"/>
+            <path d="M16 58 36 14Q40 7 47 7.5L56 30Q36 39 16 58Z" fill="url(#acrylicGloss)"/>
           </g>
+          <use xlink:href="#jumpRing"/>
         </g>
       </g>
 
-      <!-- Ladybird -->
-      <g filter="url(#shade)">
-        <g transform="translate(502 185) rotate(-42)">
-          <path d="M-10-56Q-13-72-25-74M10-56Q13-72 25-74" fill="none" stroke="#1b1211" stroke-linecap="round" stroke-width="2.5"/>
-          <circle cx="-25" cy="-74" r="3.5" fill="url(#iris)"/>
-          <circle cx="25" cy="-74" r="3.5" fill="url(#iris)"/>
-          <ellipse cy="-48" rx="28" ry="19" fill="url(#carbon)"/>
-          <path d="M-20 -58q4 5 8 0" stroke="#102412" stroke-width="1.9" stroke-linecap="round" fill="none"/>
-          <path d="M12 -58q4 5 8 0" stroke="#102412" stroke-width="1.9" stroke-linecap="round" fill="none"/>
-          <ellipse rx="46" ry="52" fill="url(#lacquer)" stroke="#ff9c7d" stroke-opacity=".66"/>
-          <path d="M0-51V52" stroke="#30201e" stroke-width="1.8"/>
-          <g fill="#201110">
-            <circle cx="-21" cy="-26" r="8.6"/><circle cx="21" cy="-26" r="8.6"/>
-            <circle cx="-34" cy="2" r="7.4"/><circle cx="34" cy="2" r="7.4"/>
-            <circle cx="-17" cy="15" r="9"/><circle cx="17" cy="15" r="9"/>
-            <ellipse cy="39" rx="7.8" ry="6"/>
+      <!-- Charm 2 (Lower Mid-Left): AI Agents sunlit terminal chat acrylic charm -->
+      <g transform="translate(250 86)" filter="url(#shade)">
+        <use xlink:href="#suctionCup"/>
+        <g class="pend-b">
+          <g transform="translate(-52 44)">
+            <rect x="0" y="0" width="104" height="104" rx="28" fill="#d8f3ff" fill-opacity=".24" stroke="url(#acrylicRim)" stroke-width="2.4"/>
+            <g transform="translate(5 5) scale(0.98)">
+              <rect x="1" y="1" width="94" height="94" rx="24" fill="url(#agentSun)" stroke="#e2950e" stroke-width="2"/>
+              <path d="M13 43C13 21 20 17 48 17C76 17 83 22 83 43V47Q83 70 59 70H44L29 81Q26 83 26 79L27 68Q13 65 13 47Z" fill="url(#agentInk)"/>
+              <path d="M30 34 42 44 30 54M51 54H66" stroke="#fffbe1" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.3" fill="none"/>
+            </g>
+            <path d="M16 4H88Q100 4 100 16V34Q56 54 4 38V16Q4 4 16 4Z" fill="url(#acrylicGloss)"/>
           </g>
-          <ellipse cx="7" cy="-26" rx="31" ry="21" fill="url(#shine)" opacity=".76"/>
-          <path d="M-5-40Q8-44 21-41L19-32Q6-34-8-29Z" fill="#fff7dd"/>
-          <path d="M5-43L2-30M15-43L12-32" stroke="#e2c27a" stroke-width="1.35"/>
-          <path d="M-40 12Q-34 38-13 44" fill="none" stroke="#ff9e83" stroke-width="2" stroke-linecap="round" opacity=".64"/>
+          <use xlink:href="#jumpRing"/>
+        </g>
+      </g>
+
+      <!-- Charm 3 (High Mid-Right): Operations jade signed-receipt acrylic charm -->
+      <g transform="translate(399 48)" filter="url(#shade)">
+        <use xlink:href="#suctionCup"/>
+        <g class="pend-c">
+          <g transform="translate(-52 44)">
+            <rect x="0" y="0" width="104" height="104" rx="28" fill="#d8f3ff" fill-opacity=".24" stroke="url(#acrylicRim)" stroke-width="2.4"/>
+            <g transform="translate(5 5) scale(0.98)">
+              <rect x="1" y="1" width="94" height="94" rx="24" fill="url(#opsJade)" stroke="#00897d" stroke-width="2"/>
+              <g transform="rotate(4 48 48)">
+                <path d="M21 25Q21 19 27 19H69Q75 19 75 25V78Q75 82 72 80L66 75L59 81Q57 83 55 81L48 75L41 81Q39 83 37 81L30 75L24 80Q21 82 21 78Z" fill="#00675c" opacity=".6" transform="translate(1 2.5)"/>
+                <path d="M21 25Q21 19 27 19H69Q75 19 75 25V78Q75 82 72 80L66 75L59 81Q57 83 55 81L48 75L41 81Q39 83 37 81L30 75L24 80Q21 82 21 78Z" fill="url(#opsPaper)"/>
+                <rect x="39" y="10" width="18" height="20" rx="3" fill="#ffb224" transform="rotate(-11 48 20)"/>
+                <path d="M34 48 44 58 62 40" stroke="#008271" stroke-linejoin="round" stroke-linecap="round" stroke-width="7.5" fill="none"/>
+              </g>
+            </g>
+            <path d="M16 4H88Q100 4 100 16V34Q56 54 4 38V16Q4 4 16 4Z" fill="url(#acrylicGloss)"/>
+          </g>
+          <use xlink:href="#jumpRing"/>
+        </g>
+      </g>
+
+      <!-- Charm 4 (Lower Right): Plotline dual-waveform acrylic charm -->
+      <g transform="translate(548 86)" filter="url(#shade)">
+        <use xlink:href="#suctionCup"/>
+        <g class="pend-d">
+          <g transform="translate(-52 44)">
+            <rect x="0" y="0" width="104" height="104" rx="28" fill="#d8f3ff" fill-opacity=".24" stroke="url(#acrylicRim)" stroke-width="2.4"/>
+            <g transform="translate(5 5) scale(0.98)">
+              <rect x="1" y="1" width="94" height="94" rx="23" fill="url(#plotBg)" stroke="#34495D" stroke-width="2"/>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+                <path d="M16 63h9c7 0 8-25 15-25s8 37 15 37 8-25 15-25h10" stroke="#2684FF"/>
+                <path d="M16 46h9c7 0 8-25 15-25s8 37 15 37 8-25 15-25h10" stroke="#5EEAD4"/>
+              </g>
+              <circle cx="79" cy="33" r="7" fill="#ffffff" stroke="#0D1B2A" stroke-width="3"/>
+            </g>
+            <path d="M16 4H88Q100 4 100 16V34Q56 54 4 38V16Q4 4 16 4Z" fill="url(#acrylicGloss)"/>
+          </g>
+          <use xlink:href="#jumpRing"/>
         </g>
       </g>
     </g>
