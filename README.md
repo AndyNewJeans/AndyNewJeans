@@ -1,55 +1,53 @@
 <p align="center">
-  <a href="https://andynewjeans.github.io">
+  <a href="https://andynewjeans.github.io/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-      <img src="./assets/hero-light.svg" width="100%" alt="Andy, Full-Stack Developer in Hong Kong (UTC+8), open to remote work.">
+      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/window-mobile-dark.webp">
+      <source media="(max-width: 640px)" srcset="./assets/window-mobile-light.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/window-dark.webp">
+      <img src="./assets/window-light.webp" width="100%" alt="Hi, I’m Andy. I’m a full-stack developer building web apps and AI tools. Open my portfolio to explore the five charms on the glass.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://andynewjeans.github.io"><strong>Portfolio ↗</strong></a>
-  &emsp;
-  <a href="mailto:andy.chianghotin@gmail.com">andy.chianghotin@gmail.com</a>
-  &emsp;
-  Hong Kong · UTC+8 · Remote
+  <a href="https://andynewjeans.github.io/?lang=en"><strong>Portfolio ↗</strong></a> ·
+  <a href="https://andynewjeans.github.io/?lang=zh">中文</a> ·
+  <a href="https://andynewjeans.github.io/#about">About</a> ·
+  <a href="https://andynewjeans.github.io/#stack">Toolkit</a>
 </p>
 
-## Portfolio Showcase
+## Selected work
 
-Open the interactive studio, switch between Day and Night, and explore my work in English or Chinese.
+<a href="https://andynewjeans.github.io/#agents"><img align="right" width="34%" src="./assets/footnote.webp" alt="Footnote compares two versions of clause 3.3. The notice period changed from 7 to 14 days."></a>
 
-<a href="https://andynewjeans.github.io">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio-preview-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio-preview-light.png">
-    <img src="./assets/portfolio-preview-light.png" width="100%" alt="Open Andy’s portfolio. Five acrylic window charms (About, AI Agents, Operations, Plotline and Tech Stack) hang from suction cups on rain-speckled glass overlooking a leafy garden.">
-  </picture>
-</a>
+### <a href="https://andynewjeans.github.io/#agents"><img src="./assets/footnote.svg" width="28" height="28" align="absmiddle" alt="">&ensp;Footnote ↗</a>
 
-## Selected Work
+Ask Footnote what changed between two versions of a specification. Select a citation and the original PDF opens beside the AI answer, with the exact clause highlighted.
 
-I build reliable web applications, practical AI tools and end-to-end automation systems.
+<sub>Next.js &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; PDF.js</sub><br clear="right">
 
-- **AI Agent Workspace** — Built a shared Next.js and PostgreSQL workspace where teams ask AI agents to query internal tools, run code and publish internal web apps, with per-workspace file and permission isolation, persistent conversation history, and scheduled or webhook-triggered jobs.
-- **Operations & Accounting PWA** — Built an offline-capable Next.js progressive web app (Serwist / Workbox) for daily reporting on phones and admin reconciliation on desktop, backed by Python FastAPI, Playwright automation, MongoDB, MinIO and automated Vitest/Playwright tests.
-- **Plotline** — Built a dual-view React and TypeScript time-series ML workspace (`Creator` and `User`) backed by Python FastAPI, SQLite and generated typed contracts for forecasting power demand and spotting unusual sensor readings with streaming local worker progress.
+<a href="https://andynewjeans.github.io/#operations"><img align="right" width="34%" src="./assets/daybook.webp" alt="Daybook shows a restaurant’s paper sales report beside the entry form on a phone."></a>
 
-*Most of my production repositories are private. I’m happy to walk through the architecture, code and demos in an interview.*
+### <a href="https://andynewjeans.github.io/#operations"><img src="./assets/daybook.svg" width="28" height="28" align="absmiddle" alt="">&ensp;Daybook ↗</a>
 
-## Tech Stack
+Restaurant staff can record the day’s sales on a phone, even offline. Daybook syncs the draft when the phone reconnects so the office can check it against card payments.
 
-| Area | Technologies |
-| --- | --- |
-| **Frontend** | TypeScript, JavaScript, React, Next.js (App Router), Vue.js, Tailwind CSS, Serwist / Workbox (PWA) |
-| **Backend** | Node.js (Express), Python (FastAPI), REST APIs, scheduled jobs, webhooks and Playwright automation |
-| **Data & Storage** | SQL (PostgreSQL, SQLite, MySQL, DuckDB), Prisma, MongoDB, MinIO and S3 / R2 object storage |
-| **AI & Agents** | OpenAI and Claude APIs, Claude Agent SDK, MCP, prompt engineering, RAG, chatbots and AI agents |
-| **Testing & Delivery** | Vitest, Playwright, pytest, Docker, GitHub Actions CI, strict TypeScript and linting |
+<sub>Next.js &nbsp;·&nbsp; FastAPI &nbsp;·&nbsp; MongoDB &nbsp;·&nbsp; Playwright</sub><br clear="right">
 
-## Working Style & Languages
+<a href="https://andynewjeans.github.io/#plotline"><img align="right" width="34%" src="./assets/plotline.webp" alt="Plotline shows power readings and a dashed forecast with a shaded prediction interval."></a>
 
-I work independently and asynchronously, using clear documentation, typed contracts and automated tests. I’m open to fully remote roles.
+### <a href="https://andynewjeans.github.io/#plotline"><img src="./assets/plotline.svg" width="28" height="28" align="absmiddle" alt="">&ensp;Plotline ↗</a>
 
-I speak **English, Mandarin and Cantonese**.
+A stuck valve can skew a building’s power forecast. I built Plotline to run three models locally and see which one predicts the same spike again tomorrow.
+
+<sub>React &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; Python &nbsp;·&nbsp; SQLite</sub><br clear="right">
+
+## Working together
+
+I’m based in **Hong Kong (UTC+8)** and open to remote full-stack roles. I speak English, Mandarin and Cantonese. I work asynchronously and use written notes, typed APIs and automated tests to keep changes easy to review.
+
+The [portfolio source](https://github.com/AndyNewJeans/AndyNewJeans.github.io) is public. Most of my production code is private, so the project tours use sample data. I’m happy to walk through the code and architecture in an interview.
+
+[andy.chianghotin@gmail.com](mailto:andy.chianghotin@gmail.com)
+
+<!-- Refresh the previews from the live site with node scripts/capture.mjs. -->

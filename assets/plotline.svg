@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <title>Two waveforms and a data point</title>
+  <rect x="1" y="1" width="94" height="94" rx="23" fill="#0D1B2A" stroke="#34495D" stroke-width="2"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <path d="M16 63h9c7 0 8-25 15-25s8 37 15 37 8-25 15-25h10" stroke="#2684FF"/>
+    <path d="M16 46h9c7 0 8-25 15-25s8 37 15 37 8-25 15-25h10" stroke="#5EEAD4"/>
+  </g>
+  <circle cx="79" cy="33" r="7" fill="white" stroke="#0D1B2A" stroke-width="3"/>
+</svg>
