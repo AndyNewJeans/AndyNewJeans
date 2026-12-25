@@ -44,7 +44,7 @@ A stuck valve can skew a building’s power forecast. I built Plotline to run th
 
 ## Working together
 
-I’m based in **Hong Kong (UTC+8)** and open to remote full-stack roles. I speak English, Mandarin and Cantonese. I work asynchronously and use written notes, typed APIs and automated tests to keep changes easy to review.
+I’m based in **Hong Kong (UTC+8)** and open to full-stack roles (remote or Hong Kong). I speak English, Mandarin and Cantonese. I work asynchronously and use written notes, typed APIs and automated tests to keep changes easy to review.
 
 The [portfolio source](https://github.com/AndyNewJeans/AndyNewJeans.github.io) is public. Most of my production code is private, so the project tours use sample data. I’m happy to walk through the code and architecture in an interview.
 
